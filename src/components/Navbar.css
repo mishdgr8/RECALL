@@ -1,0 +1,380 @@
+.navbar-wrapper {
+    width: calc(100% - 20rem);
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+        top 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+        background 1.2s ease;
+    transform-origin: center top;
+}
+
+.navbar-wrapper.is-pill {
+    position: fixed;
+    top: 1rem;
+    width: 200px;
+    /* Logo width + circle space */
+    /* Slightly wider for better logo fit */
+    cursor: pointer;
+}
+
+.navbar-wrapper.is-pill .navbar {
+    padding: 0.6rem 1.5rem;
+    grid-template-columns: 1fr 160px 1fr;
+    gap: 0;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(60px);
+    -webkit-backdrop-filter: blur(60px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+.navbar-wrapper.is-pill .navbar-left,
+.navbar-wrapper.is-pill .navbar-right {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    overflow: hidden;
+}
+
+/* Expansion on hover while in pill mode */
+.navbar-wrapper.is-pill.pill-hover {
+    width: calc(100% - 20rem);
+}
+
+.navbar-wrapper.is-pill.pill-hover .navbar {
+    padding: 0.85rem 2.5rem;
+    grid-template-columns: 1fr 160px 1fr;
+    gap: 2.5rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(60px);
+    -webkit-backdrop-filter: blur(60px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+.navbar-wrapper.is-pill.pill-hover .navbar-left,
+.navbar-wrapper.is-pill.pill-hover .navbar-right {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0.4s;
+}
+
+.navbar-wrapper.is-pill .navbar-left {
+    transform: translateX(30px);
+}
+
+.navbar-wrapper.is-pill .navbar-right {
+    transform: translateX(-30px);
+}
+
+.navbar-wrapper.pill-hover .navbar-left,
+.navbar-wrapper.pill-hover .navbar-right {
+    transform: translateX(0);
+}
+
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr 160px 1fr;
+    align-items: center;
+    padding: 0.85rem 2.5rem;
+    width: 100%;
+    position: relative;
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Liquid Glass Aesthetic */
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+/* LEFT: Options */
+.navbar-left {
+    display: flex;
+    justify-content: flex-start;
+    grid-column: 1;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-link-wrapper {
+    position: static;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-link {
+    font-size: 1.05rem;
+    /* Increased font-size */
+    font-weight: 500;
+    color: #333333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    padding: 0.5rem 0;
+}
+
+.navbar-link.has-dropdown:after {
+    content: '▼';
+    font-size: 0.5rem;
+    margin-left: 0.5rem;
+    opacity: 0.5;
+    vertical-align: middle;
+}
+
+.navbar-link:hover {
+    color: #007aff;
+}
+
+/* CENTER: Logo */
+.navbar-center.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    grid-column: 2;
+    width: 160px;
+    white-space: nowrap;
+    z-index: 100;
+}
+
+.navbar-logo-circle {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #007aff, #005ce6);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0, 122, 255, 0.4);
+    z-index: 10;
+}
+
+.navbar-logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #050505;
+    position: relative;
+    z-index: 11;
+}
+
+/* RIGHT: Actions */
+.navbar-right {
+    display: flex;
+    justify-content: flex-end;
+    grid-column: 3;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar-button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 50px;
+    padding: 0.6rem 1.25rem;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    white-space: nowrap;
+}
+
+.login-btn {
+    color: #050505;
+    font-weight: 600;
+}
+
+.login-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.start-btn {
+    background-color: #050505;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.start-btn:hover {
+    background-color: #007aff;
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 122, 255, 0.3);
+}
+
+/* Mega Menu Dropdown Layer */
+.mega-menu {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px dashed rgba(0, 0, 0, 0.15);
+    border-radius: 24px;
+    padding: 1.5rem 2.5rem;
+    /* Heavily reduced height dropdown padding */
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+    z-index: 999;
+
+    /* Initial hidden state */
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-15px);
+}
+
+/* Invisible bridge to prevent hover loss between navbar and dropdown */
+.mega-menu::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: transparent;
+}
+
+.mega-menu-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    /* gap handled by padding to draw border in middle */
+}
+
+.mega-menu-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    /* Extremely tight layout to reduce height */
+    padding-right: 2.5rem;
+    border-right: 1px dashed rgba(0, 0, 0, 0.15);
+}
+
+.mega-menu-item-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.5rem 0;
+    /* Minimized vertical list spacing */
+}
+
+.mega-menu-item-wrapper {
+    overflow: hidden;
+    /* For GSAP block reveal */
+    position: relative;
+}
+
+.mega-menu-item-text {
+    font-size: 1.15rem;
+    /* Reduced to compress height */
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #050505;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: inline-block;
+}
+
+.mega-menu-item-text:hover {
+    color: #007aff;
+}
+
+.mega-menu-item-desc {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+    line-height: 1.3;
+    max-width: 90%;
+}
+
+/* Mega Menu Right Meta & Images side */
+.mega-menu-right {
+    display: flex;
+    flex-direction: column;
+    padding-left: 2.5rem;
+    gap: 0.25rem;
+}
+
+.mega-menu-section-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #888;
+    margin: 0;
+    padding-bottom: 0.25rem;
+}
+
+.mega-menu-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.mega-menu-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    /* Compress internal spacing */
+    cursor: pointer;
+    padding: 0.75rem 0;
+    /* Reduce container gap */
+}
+
+.mega-menu-card+.mega-menu-card {
+    border-top: 1px dashed rgba(0, 0, 0, 0.15);
+}
+
+.mega-menu-image {
+    width: 100%;
+    height: 80px;
+    /* Reduced specific image card heavily */
+    border-radius: 8px;
+    /* Slightly softer radius to match scale */
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s ease;
+    overflow: hidden;
+}
+
+.mega-menu-card:hover .mega-menu-image {
+    transform: scale(1.03);
+}
+
+.mega-menu-card-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.img-1 {
+    background-color: #f0f0f0;
+    background-image: linear-gradient(135deg, #e0e0e0 0%, #f9f9f9 100%);
+}
+
+.img-2 {
+    background-color: #e5e5e5;
+    background-image: linear-gradient(135deg, #d5d5d5 0%, #f0f0f0 100%);
+}
