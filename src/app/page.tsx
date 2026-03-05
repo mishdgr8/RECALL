@@ -188,21 +188,19 @@ export default function Home() {
     {
       title: "Meeting Bot API",
       description: "Record video conferences through a bot joining the call. Best when explicit recording consent is needed, or for building AI agents.",
-      image: "/Users/mishdgr8/.gemini/antigravity/brain/2bd05dcb-ee5a-42bf-96c9-48f9b55d24df/meeting_bot_card_bg_1772553802567.png",
-      badge: "API",
+      image: "/gallery/meeting_bot_api_editorial_bg_1772711886120.png",
       companies: ["HubSpot", "Calendly", "Circleback"],
     },
     {
       title: "Desktop Recording SDK",
       description: "Record video conferences and in-person meetings through a desktop app, without a bot in the call. Best for a stealthier recording experience.",
-      image: "/Users/mishdgr8/.gemini/antigravity/brain/2bd05dcb-ee5a-42bf-96c9-48f9b55d24df/desktop_recording_card_bg_1772553818219.png",
-      badge: "Desktop",
+      image: "/gallery/desktop_recording_sdk_editorial_bg_1772711900870.png",
       companies: ["Cluely", "Mem", "Highlight"],
     },
     {
       title: "Mobile SDK",
       description: "Record phone calls with our Mobile SDK",
-      image: "/Users/mishdgr8/.gemini/antigravity/brain/2bd05dcb-ee5a-42bf-96c9-48f9b55d24df/mobile_sdk_card_bg_1772553835009.png",
+      image: "/gallery/mobile_sdk_editorial_bg_1772711913875.png",
       badge: "Coming Soon",
       isComingSoon: true,
     }
@@ -219,19 +217,22 @@ export default function Home() {
           <div
             key={idx}
             className={`gallery-item ${activeCardIndex === idx ? 'is-active' : ''} ${item.isComingSoon ? 'coming-soon' : ''}`}
-            onMouseEnter={() => setActiveCardIndex(idx)}
+            onMouseEnter={() => {
+              if (!item.isComingSoon) {
+                setActiveCardIndex(idx);
+              }
+            }}
           >
-            <div className="card-image-box">
-              <img src={item.image} alt={item.title} className="card-bg-img" />
-            </div>
-            <div className="card-info">
-              <div className="card-title-row">
-                <h3 className="card-title">{item.title}</h3>
-                <span className="card-badge">{item.badge}</span>
-              </div>
-              <p className="card-description">{item.description}</p>
-              <div className="card-footer">
-                {item.companies ? (
+            <img src={item.image} alt={item.title} className="card-bg-img" />
+            <div className="card-overlay">
+              <div className="card-content-glass">
+                <div className="card-title-row">
+                  <h3 className="card-title">{item.title}</h3>
+                  {item.isComingSoon && <span className="card-badge">{item.badge}</span>}
+                </div>
+                <p className="card-description">{item.description}</p>
+
+                {item.companies && (
                   <div className="used-by">
                     <span className="used-by-label">Used by</span>
                     <div className="used-by-logos">
@@ -240,7 +241,10 @@ export default function Home() {
                       ))}
                     </div>
                   </div>
-                ) : <div></div>}
+                )}
+              </div>
+
+              <div className="card-action-standalone">
                 {!item.isComingSoon && (
                   <button className="btn-learn btn-learn--blue">Learn more</button>
                 )}

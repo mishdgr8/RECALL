@@ -1,6 +1,6 @@
 .navbar-wrapper {
     width: calc(100% - 20rem);
-    position: absolute;
+    position: fixed;
     top: 1.5rem;
     left: 50%;
     transform: translateX(-50%);
@@ -242,7 +242,7 @@
     display: none;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-15px);
+    transform: translateY(0);
 }
 
 /* Invisible bridge to prevent hover loss between navbar and dropdown */

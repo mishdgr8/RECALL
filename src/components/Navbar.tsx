@@ -72,38 +72,11 @@ export default function Navbar() {
         if (!megaMenuRef.current) return;
 
         gsap.to(megaMenuRef.current, {
-            y: 0,
             opacity: 1,
             pointerEvents: 'auto',
-            duration: 0.5,
-            ease: 'power4.out',
+            duration: 0.3,
+            ease: 'power2.out',
             display: 'block',
-        });
-
-        // Block reveal text animation for the left list items
-        gsap.fromTo('.mega-menu-item-text', {
-            y: '100%',
-        }, {
-            y: '0%',
-            duration: 0.6,
-            stagger: 0.05,
-            ease: 'power4.out',
-            delay: 0.1,
-            overwrite: 'auto'
-        });
-
-        // Also subtle reveal for the descriptions
-        gsap.fromTo('.mega-menu-item-desc', {
-            opacity: 0,
-            y: 10,
-        }, {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.05,
-            ease: 'power4.out',
-            delay: 0.15,
-            overwrite: 'auto'
         });
     });
 
@@ -111,11 +84,10 @@ export default function Navbar() {
         if (!megaMenuRef.current) return;
 
         gsap.to(megaMenuRef.current, {
-            y: -15,
             opacity: 0,
             pointerEvents: 'none',
-            duration: 0.3,
-            ease: 'power3.in',
+            duration: 0.2,
+            ease: 'none',
             onComplete: () => {
                 gsap.set(megaMenuRef.current, { display: 'none' });
             }
@@ -152,8 +124,8 @@ export default function Navbar() {
         <div
             ref={container}
             className={`navbar-wrapper ${isPill ? 'is-pill' : ''} ${isHovered ? 'pill-hover' : ''}`}
-            onMouseEnter={() => isPill && setIsHovered(true)}
-            onMouseLeave={() => isPill && setIsHovered(false)}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
         >
             <nav className="navbar">
 
